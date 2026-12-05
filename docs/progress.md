@@ -25,3 +25,12 @@ One entry per loop: what ran, what was read (aggregates in `Output/` only), what
   - The readmission definition holds: `READMITTED = 1` count = `AdmEpisode ≥ 2` count = 121,093.
   - RALOS is a ratio, not hours: median 1.03 against median ICU_HRS 42 h, and it rises from 0.96 (2010) to 1.11 (2024). The ANZICS CORE Portal Reports Explained v6.4 confirms the RALOS ratio is observed ICU stay divided by predicted stay. So `ICU_HRS − RALOS` is effectively ICU_HRS, and the exposure must be redefined (asked the user).
   - `PLAN_ICU` exists from 2016. Before 2017, elective-surgery admissions are mostly "unclear" for the elective (`ELECT_SURG` 1 and `PLAN_ICU` 1) vs emergency subgroup.
+
+## 5 Dec 2026, loop 4: efficiency models (notebook 4)
+- **Ran:** notebook 4, three runs.
+  1. The statsmodels GLM ran out of memory (2.2 M rows × 230 columns). It was replaced by a Newton–Raphson fit with site-clustered sandwich errors, which matched statsmodels exactly on simulated data.
+  2. The second run hit a singular step. A diagnostic (aggregate only, `Output/_diagnostics/design_rank.csv`) showed the design is full rank (230/230), so step-halving and a capped linear predictor were added; the fit still matched statsmodels exactly on simulated data.
+  3. The third run converged.
+- **Read:** `Output/Efficiency_Model/`.
+- **Found:** a U-shaped association. RALOS < 0.5: post-ICU death OR 1.26 (1.20–1.31), readmission OR 1.22 (1.18–1.26). RALOS ≥ 2: OR 1.42 and 1.40. Stronger after elective surgery (interaction p < 0.001 for both outcomes). Some units were dropped for having no events: 7 for post-ICU death and 5 for readmission overall, and 23 in the elective post-ICU death model.
+- **Audit:** `audit/` rebuilt from the session transcripts.

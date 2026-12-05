@@ -55,7 +55,14 @@ INDEX_EPISODES = [0, 1]  # AdmEpisode 0 = only ICU episode, 1 = first of several
 EXCLUDE_TREAT_LMT = [3, 4]  # palliative care, potential organ donation: excluded from the ANZROD SMR (2024 CORE Report technical notes)
 ICU_OUTCM_SURVIVED = 3  # "Survived ICU", discharged to the ward (APD Data Dictionary v7 p.65); 5 and 6 are transfers out
 ANZROD_CLIP = 1e-6  # ANZROD risks are clipped to [1e-6, 1 - 1e-6] before the logit, so risks of exactly 0 stay finite
-SITE_CLASSIFICATION_FILE = DATA_DIR / "site_classification.csv"  # optional DSITEID -> HospitalClassification; not in extract 2416 (checked 5 Dec 2026)
+RALOS_BANDS = [0, 0.5, 0.8, 1.25, 2, float("inf")]  # RALOS = observed / predicted ICU stay (CORE Portal v6.4 p.11); cut-points symmetric on the log scale around 1 (0.8 = 1/1.25, 0.5 = 1/2); fixed 5 Dec 2026 before any model was fitted
+RALOS_LABELS = ["<0.5", "0.5-0.8", "0.8-1.25", "1.25-2", ">=2"]
+RALOS_REFERENCE = "0.8-1.25"  # stay within 25% of predicted
+EXCESS_HOURS_BANDS = [-float("inf"), -24, -6, 6, 24, float("inf")]  # observed - predicted ICU hours (secondary exposure); a day and a shift either side of predicted; fixed 5 Dec 2026
+EXCESS_HOURS_LABELS = ["<=-24h", "-24 to -6h", "-6 to 6h", "6 to 24h", ">24h"]
+EXCESS_HOURS_REFERENCE = "-6 to 6h"
+SUBGROUP_FROM_YEAR = 2017  # elective vs emergency needs PLAN_ICU, recorded from 2016; 'unclear' under 2% from 2017 (notebook 3, 5 Dec 2026)
+SITE_CLASSIFICATION_FILE =DATA_DIR / "site_classification.csv"  # optional DSITEID -> HospitalClassification; not in extract 2416 (checked 5 Dec 2026)
 
 # identifiers that the executive summary never reads: PatientID, and DSLK581 (statistical linkage key built from name and date of birth)
 IDENTIFIER_COLUMNS = ["PatientID", "DSLK581"]

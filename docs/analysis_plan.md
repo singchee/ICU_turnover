@@ -17,9 +17,15 @@ Is ICU efficiency gain, meaning a patient's ICU length of stay shorter than thei
 7. Discharged alive from ICU to the ward (`ICU_OUTCM = 3`). ICU deaths and transfers to another ICU or hospital are excluded, because the outcome is measured after ICU discharge.
 8. Hospital outcome known.
 
-## Exposure
+## Exposure (revised 5 Dec 2026)
 
-Patient-level efficiency gain: `ICU_HRS − RALOS`, chosen by the user (5 Dec 2026). Negative values mean a stay shorter than expected. RALOS units are to be confirmed from the aggregate distributions (stage 3). Bands are fixed after stage 3 and before the model is run.
+RALOS in the extract is the Risk Adjusted Length of Stay ratio: observed ICU stay divided by predicted stay (ANZICS CORE). `ICU_HRS − RALOS` would mix hours with a ratio, so the user chose:
+
+- **Primary:** RALOS ratio bands: <0.5, 0.5–0.8, **0.8–1.25 (reference)**, 1.25–2, ≥2 times the predicted stay. The cut-points are symmetric on the log scale around 1.
+- **Secondary:** observed − predicted ICU hours, with predicted hours = `ICU_HRS / RALOS`. Bands: ≤−24 h, −24 to −6 h, **−6 to 6 h (reference)**, 6 to 24 h, >24 h.
+- **Sensitivity:** log2(RALOS) as a continuous term (odds ratio per doubling of the ratio).
+
+Bands were fixed in `settings.py` before any model was fitted.
 
 ## Outcomes
 
@@ -35,7 +41,7 @@ Patient-level efficiency gain: `ICU_HRS − RALOS`, chosen by the user (5 Dec 20
 
 ## Subgroup (prespecified, added by the user 5 Dec 2026)
 
-Elective vs emergency admission, using `ELECT_SURG`: 1 = ICU admission after elective surgery; 0 = all other admissions (emergency surgery and medical). It is in the current dictionary (v7 p.51), unlike the legacy `ELECT`. The model is fitted in each subgroup, and an interaction term (band × `ELECT_SURG`) tests whether the association differs.
+Elective vs emergency admission, using the team's usual definition. Elective is a planned ICU admission after elective surgery (`ELECT_SURG = 1` and `PLAN_ICU = 1`, dictionary v7 p.51–52). Emergency is any other admission (`ELECT_SURG = 0` or `PLAN_ICU = 0`). Because `PLAN_ICU` is recorded from 2016, the subgroup analysis uses admissions from 2017 on (user decision, 5 Dec 2026). The model is fitted in each subgroup, and an interaction term (band × `ELECT_SURG`) tests whether the association differs.
 
 ## Model
 

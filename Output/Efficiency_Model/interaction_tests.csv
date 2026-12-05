@@ -1,0 +1,3 @@
+outcome,test,chi2,df,p_value,n
+post_icu_death,RALOS band x elective,133.31,4,0.0,1405939
+icu_readmission,RALOS band x elective,43.4,4,0.0,1403023

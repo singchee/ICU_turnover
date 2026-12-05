@@ -17,3 +17,6 @@ data/
 
 # local settings
 .env
+
+# audit log holding every result Claude saw: reviewed locally, never committed
+audit/private/
