@@ -1,0 +1,18 @@
+check,n,pct,expected
+Age below ADULT_AGE,28055,1.047,small
+Age missing,97,0.004,small
+Age 110 or over,<5,,0
+ICU admission time missing,0,0.0,0
+ICU discharge time missing,3520,0.131,small
+ICU discharge before admission,0,0.0,0
+ICU_HRS negative,0,0.0,0
+ICU_HRS differs from recomputed hours by more than 1,0,0.0,small
+ICU_HRS over 365 days,78,0.003,small
+HOSP_HRS shorter than ICU_HRS by more than 1 hour,46736,1.744,0
+Discharge decision after ICU discharge,2784,0.104,0
+DISCHARGE_DELAY_HRS differs from recomputed delay by more than 1,0,0.0,small
+Died in ICU but alive at hospital discharge,107,0.004,0
+Died in ICU but has a discharge-ready time,93853,3.502,small
+ANZROD risk outside 0 to 1,0,0.0,0
+Readmission flag set but AdmEpisode is 1,0,0.0,small
+ICU discharge year before admission year,0,0.0,0

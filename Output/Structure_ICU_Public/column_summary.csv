@@ -1,0 +1,114 @@
+position,column,inferred_type,type_purity,value_classes,n_rows,pct_empty,n_null_like_tokens,max_len,n_distinct
+0,hospitalclassification,code_text,0.8653,code_text:11108; free_text:1729,12837,0.0,0,16,4
+1,patientid,free_text,0.9938,free_text:12757; code_text:80,12837,0.0,0,15,>5000
+2,icuadmityyyy,integer,1.0,integer:12837,12837,0.0,0,4,11
+3,icuadmitmonth,integer,1.0,integer:12837,12837,0.0,0,2,12
+4,icuadmitweekday,integer,1.0,integer:12837,12837,0.0,0,1,7
+5,icuadmithour,integer,1.0,integer:12837,12837,0.0,0,2,24
+6,icudisyyyy,integer,1.0,integer:12834,12837,0.02,0,4,12
+7,icudismonth,integer,1.0,integer:12834,12837,0.02,0,2,12
+8,icudisweekday,integer,1.0,integer:12834,12837,0.02,0,1,7
+9,icudishour,integer,1.0,integer:12834,12837,0.02,0,2,24
+10,hosp_srce,integer,1.0,integer:12106,12837,5.69,0,1,5
+11,hosp_outcm,integer,1.0,integer:12813,12837,0.19,0,1,5
+12,hosp_hrs,decimal,0.8723,decimal:11198; integer:1639,12837,0.0,0,9,>5000
+13,sex,code_text,1.0,code_text:12837,12837,0.0,0,1,2
+14,icu_srce,integer,1.0,integer:12821,12837,0.12,0,1,6
+15,icu_hrs,decimal,0.8784,decimal:11274; integer:1560,12837,0.02,0,11,>5000
+16,pre_icu_hrs,decimal,0.8665,decimal:11089; integer:1708,12837,0.31,0,11,4692
+17,discharge_delay_hrs,integer,0.5024,integer:3947; decimal:3910,12837,38.79,0,11,1364
+18,readmission_lag_hrs,decimal,0.8913,decimal:541; integer:66,12837,95.27,0,11,576
+19,icu_outcm,integer,1.0,integer:12780,12837,0.44,0,1,4
+20,readmitted,integer,1.0,integer:12837,12837,0.0,0,1,2
+21,admepisode,integer,1.0,integer:12837,12837,0.0,0,1,6
+22,died_icu,integer,1.0,integer:12780,12837,0.44,0,1,2
+23,died_hosp,integer,1.0,integer:12813,12837,0.19,0,1,2
+24,elect,integer,1.0,integer:12770,12837,0.52,0,1,2
+25,chr_resp,integer,1.0,integer:12837,12837,0.0,0,1,2
+26,chr_cvs,integer,1.0,integer:12837,12837,0.0,0,1,2
+27,chr_liv,integer,1.0,integer:12837,12837,0.0,0,1,2
+28,chr_ren,integer,1.0,integer:12837,12837,0.0,0,1,2
+29,immundis,integer,1.0,integer:12837,12837,0.0,0,1,2
+30,immunrx,integer,1.0,integer:12837,12837,0.0,0,1,2
+31,aids,integer,1.0,integer:12837,12837,0.0,0,1,2
+32,hepfail,integer,1.0,integer:12837,12837,0.0,0,1,2
+33,lymphoma,integer,1.0,integer:12837,12837,0.0,0,1,2
+34,metast,integer,1.0,integer:12837,12837,0.0,0,1,2
+35,leukaem,integer,1.0,integer:12837,12837,0.0,0,1,2
+36,immunsup,integer,1.0,integer:12837,12837,0.0,0,1,2
+37,cirrhos,integer,1.0,integer:12837,12837,0.0,0,1,2
+38,iddm,integer,1.0,integer:9481,12837,26.14,0,1,2
+39,caretype,integer,1.0,integer:12692,12837,1.13,0,1,2
+40,weight,integer,1.0,integer:3091,12837,75.92,0,3,151
+41,height,integer,1.0,integer:2599,12837,79.75,0,3,72
+42,preg_stat,integer,1.0,integer:1710,12837,86.68,0,1,3
+43,thrombpro,integer,1.0,integer:9042,12837,29.56,0,1,4
+44,emg_rsp_adm,integer,1.0,integer:10606,12837,17.38,0,1,2
+45,treat_lmt,integer,1.0,integer:10908,12837,15.03,0,1,4
+46,cardarrest,integer,1.0,integer:11896,12837,7.33,0,1,2
+47,resparrest,integer,1.0,integer:11514,12837,10.31,0,1,2
+48,arf,integer,1.0,integer:12794,12837,0.33,0,1,2
+49,intubated,integer,1.0,integer:12735,12837,0.79,0,1,2
+50,ventilated,integer,1.0,integer:12765,12837,0.56,0,1,2
+51,gcsverb,integer,1.0,integer:12241,12837,4.64,0,1,5
+52,gcsmotor,integer,1.0,integer:12244,12837,4.62,0,1,6
+53,gcseye,integer,1.0,integer:12244,12837,4.62,0,1,4
+54,gcs,integer,1.0,integer:12271,12837,4.41,0,2,13
+55,fio2_ap2,decimal,0.8662,decimal:8403; integer:1298,12837,24.43,0,10,63
+56,fio2_anz,decimal,0.8685,decimal:8404; integer:1273,12837,24.62,0,10,58
+57,pao2_ap2,integer,1.0,integer:9698,12837,24.45,0,3,504
+58,pao2_anz,integer,1.0,integer:9657,12837,24.77,0,3,518
+59,paco2_ap2,integer,1.0,integer:9695,12837,24.48,0,3,118
+60,paco2_anz,integer,1.0,integer:9665,12837,24.71,0,3,121
+61,ph_ap2,decimal,0.9987,decimal:9720; integer:13,12837,24.18,0,9,309
+62,ph_anz,decimal,0.9988,decimal:9683; integer:12,12837,24.48,0,9,310
+63,creat_ap2,integer,1.0,integer:12178,12837,5.13,0,4,660
+64,creat_anz,integer,1.0,integer:12353,12837,3.77,0,4,666
+65,urineop,integer,1.0,integer:11621,12837,9.47,0,5,2854
+66,ap3co2p,integer,1.0,integer:9515,12837,25.88,0,3,121
+67,temphi,decimal,0.8731,decimal:10529; integer:1531,12837,6.05,0,9,88
+68,templo,decimal,0.8304,decimal:9815; integer:2005,12837,7.92,0,9,95
+69,hrhi,integer,1.0,integer:12122,12837,5.57,0,3,157
+70,hrlo,integer,1.0,integer:11782,12837,8.22,0,3,122
+71,rrhi,integer,1.0,integer:12043,12837,6.19,0,2,67
+72,rrlo,integer,1.0,integer:11791,12837,8.15,0,2,47
+73,systolichi,integer,1.0,integer:11957,12837,6.86,0,3,183
+74,systoliclo,integer,1.0,integer:11663,12837,9.15,0,3,142
+75,diastolichi,integer,1.0,integer:11770,12837,8.31,0,3,118
+76,diastoliclo,integer,1.0,integer:11505,12837,10.38,0,3,95
+77,maphi,integer,1.0,integer:12045,12837,6.17,0,3,134
+78,maplo,integer,1.0,integer:11750,12837,8.47,0,3,107
+79,nahi,integer,1.0,integer:11914,12837,7.19,0,3,63
+80,nalo,integer,1.0,integer:10815,12837,15.75,0,3,58
+81,khi,decimal,0.8999,decimal:10717; integer:1192,12837,7.23,0,9,82
+82,klo,decimal,0.8943,decimal:9638; integer:1139,12837,16.05,0,10,61
+83,hco3hi,integer,0.8807,integer:10146; decimal:1375,12837,10.25,0,9,271
+84,hco3lo,integer,0.8722,integer:9141; decimal:1339,12837,18.36,0,9,274
+85,creathi,integer,1.0,integer:11832,12837,7.83,0,4,660
+86,creatlo,integer,1.0,integer:10584,12837,17.55,0,4,550
+87,hcthi,decimal,1.0,decimal:10968,12837,14.56,0,11,281
+88,hctlo,decimal,1.0,decimal:10024,12837,21.91,0,11,275
+89,hmgnhi,decimal,0.8904,decimal:9016; integer:1110,12837,21.12,0,9,154
+90,hmgnlo,decimal,0.889,decimal:7994; integer:998,12837,29.95,0,9,154
+91,wcchi,decimal,0.8795,decimal:10375; integer:1422,12837,8.1,0,11,737
+92,wcclo,decimal,0.8796,decimal:9220; integer:1262,12837,18.35,0,10,633
+93,plathi,integer,1.0,integer:10215,12837,20.43,0,4,655
+94,platlo,integer,1.0,integer:9003,12837,29.87,0,4,575
+95,gluchi,decimal,0.8684,decimal:9882; integer:1498,12837,11.35,0,9,307
+96,gluclo,decimal,0.8797,decimal:9250; integer:1265,12837,18.09,0,10,197
+97,ap3diag,integer,1.0,integer:12837,12837,0.0,0,4,94
+98,ap3_subcode,decimal,1.0,decimal:8250,12837,35.73,0,9,311
+99,cabg_graft,integer,1.0,integer:993,12837,92.26,0,1,8
+100,cabg_redo,integer,1.0,integer:1699,12837,86.76,0,1,3
+101,thromb_therapy,integer,1.0,integer:1105,12837,91.39,0,1,2
+102,anzrodisincluded,integer,1.0,integer:12837,12837,0.0,0,1,2
+103,anzrodissmr,integer,1.0,integer:12837,12837,0.0,0,1,2
+104,anzrodriskofdeath,decimal,0.9996,decimal:12719; integer:5,12837,0.88,0,20,>5000
+105,apache3isincluded,integer,1.0,integer:12837,12837,0.0,0,1,2
+106,apache3issmr,integer,1.0,integer:12837,12837,0.0,0,1,2
+107,apache3riskofdeath,decimal,1.0,decimal:12597,12837,1.87,0,13,>5000
+108,apache3score,integer,1.0,integer:12724,12837,0.88,0,3,174
+109,apache2score,integer,1.0,integer:12725,12837,0.87,0,2,56
+110,siteidn,integer,1.0,integer:12837,12837,0.0,0,4,179
+111,post_icu_hrs,decimal,0.8392,decimal:9573; integer:1834,12837,11.14,0,13,>5000
+112,age,integer,1.0,integer:12837,12837,0.0,0,3,85

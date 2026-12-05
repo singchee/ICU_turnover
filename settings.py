@@ -1,0 +1,52 @@
+# Shared paths and study-design numbers for the ICU_turnover notebooks.
+# Every notebook loads this with `from settings import *`.
+# After editing this file, restart the kernel: Python does not reload it.
+
+import warnings
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Data folder (OneDrive): the raw extract and every file that holds values
+# from it. Never in git.
+# ---------------------------------------------------------------------------
+DATA_DIR_OPTIONS = [
+    Path.home() / "OneDrive - nh.org.au" / "Research" / "ANZICS Data",  # Windows (checked 5 Dec 2026)
+    Path.home() / "Library" / "CloudStorage" / "OneDrive-nh.org.au" / "Research" / "ANZICS Data",  # Mac (folder name not yet checked)
+]
+DATA_DIR = next((p for p in DATA_DIR_OPTIONS if p.exists()), DATA_DIR_OPTIONS[0])
+if not DATA_DIR.exists():
+    warnings.warn(f"No ANZICS data folder found; tried: {[str(p) for p in DATA_DIR_OPTIONS]}")
+
+APD_FILE = DATA_DIR / "2416_APD.csv"  # ANZICS CORE Adult Patient Database extract, request 2416 (file dated 4 Dec 2026)
+DERIVED_DIR = DATA_DIR / "ICU_turnover derived"  # notebook files that hold values from the data (ranges, levels, row-level tables)
+
+# ---------------------------------------------------------------------------
+# Output folder in the repo: aggregate tables and figures only, one subfolder per notebook
+# ---------------------------------------------------------------------------
+OUTPUT_DIR = Path(__file__).resolve().parent / "Output"
+
+# ---------------------------------------------------------------------------
+# Privacy rules for anything written to Output/
+# ---------------------------------------------------------------------------
+SMALL_CELL = 5  # counts below this are written as "<5"; usual registry small-cell rule, to be checked against the ANZICS CORE data agreement (set 5 Dec 2026)
+
+# ---------------------------------------------------------------------------
+# 1 File structure check
+# ---------------------------------------------------------------------------
+MAX_ROWS = 0  # 0 = whole file; e.g. 50_000 for a quick trial (stops at the end of a parser block)
+RUN_RAW_SCAN = True  # byte-level pass; False skips it for a quick trial
+BLOCK_MB = 32  # parser block size; 32 MB keeps memory low on a 2 GB file
+CHUNK_MB = 64  # raw-scan read size
+DISTINCT_CAP = 5000  # stop counting distinct values above this, so identifier columns do not fill memory
+SHOW_LEVELS = 0  # >0 writes the values of columns with at most this many levels to the data folder only
+
+# ---------------------------------------------------------------------------
+# 2 Executive summary
+# ---------------------------------------------------------------------------
+SEED = 42  # fixed for any resampling
+ADULT_AGE = 16  # APD is an adult database; younger patients are counted as a data check, not removed (5 Dec 2026)
+AFTER_HOURS_START = 18  # ICU discharge from 18:00 ...
+AFTER_HOURS_END = 6  # ... to 05:59 counts as after hours; ANZICS CORE annual report definition, to be confirmed against the source (5 Dec 2026)
+
+# identifiers that the executive summary never reads: PatientID, and DSLK581 (statistical linkage key built from name and date of birth)
+IDENTIFIER_COLUMNS = ["PatientID", "DSLK581"]

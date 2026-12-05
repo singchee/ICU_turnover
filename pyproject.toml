@@ -1,0 +1,21 @@
+[project]
+name = "icu-turnover"
+version = "0.1.0"
+description = "Analysis of the ANZICS CORE Adult Patient Database extract"
+requires-python = ">=3.13"
+dependencies = [
+    "charset-normalizer",
+    "ipykernel",
+    "ipython-autotime",
+    "matplotlib",
+    "nbclient",
+    "nbformat",
+    "nbstripout",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "tableone",
+]
+
+[tool.uv]
+package = false

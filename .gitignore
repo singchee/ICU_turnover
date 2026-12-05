@@ -3,7 +3,7 @@
 __pycache__/
 .ipynb_checkpoints/
 
-# data and data-derived outputs: never commit
+# data and data-derived files: never commit (they live in the OneDrive data folder)
 reports/
 data/
 *.csv
@@ -12,5 +12,8 @@ data/
 *.sav
 *.dta
 
-# local settings (data paths)
+# except aggregate tables in Output/, which hold no row-level values and suppress counts under 5
+!Output/**/*.csv
+
+# local settings
 .env
