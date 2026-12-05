@@ -48,5 +48,14 @@ ADULT_AGE = 16  # APD is an adult database; younger patients are counted as a da
 AFTER_HOURS_START = 18  # ICU discharge from 18:00 ...
 AFTER_HOURS_END = 6  # ... to 05:59 counts as after hours; ANZICS CORE annual report definition, to be confirmed against the source (5 Dec 2026)
 
+# ---------------------------------------------------------------------------
+# 3 Efficiency cohort and 4 Efficiency model (docs/analysis_plan.md, agreed 5 Dec 2026)
+# ---------------------------------------------------------------------------
+INDEX_EPISODES = [0, 1]  # AdmEpisode 0 = only ICU episode, 1 = first of several; readmissions excluded as in the ANZROD SMR
+EXCLUDE_TREAT_LMT = [3, 4]  # palliative care, potential organ donation: excluded from the ANZROD SMR (2024 CORE Report technical notes)
+ICU_OUTCM_SURVIVED = 3  # "Survived ICU", discharged to the ward (APD Data Dictionary v7 p.65); 5 and 6 are transfers out
+ANZROD_CLIP = 1e-6  # ANZROD risks are clipped to [1e-6, 1 - 1e-6] before the logit, so risks of exactly 0 stay finite
+SITE_CLASSIFICATION_FILE = DATA_DIR / "site_classification.csv"  # optional DSITEID -> HospitalClassification; not in extract 2416 (checked 5 Dec 2026)
+
 # identifiers that the executive summary never reads: PatientID, and DSLK581 (statistical linkage key built from name and date of birth)
 IDENTIFIER_COLUMNS = ["PatientID", "DSLK581"]

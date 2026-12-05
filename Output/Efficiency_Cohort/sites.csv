@@ -1,0 +1,7 @@
+item,value
+sites,215
+admissions_per_site_p10,1405.2000000000005
+admissions_per_site_median,7646.0
+admissions_per_site_p90,22268.999999999996
+sites_with_no_post_icu_death,7
+sites_under_100_admissions,<5
