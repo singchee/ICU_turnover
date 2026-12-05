@@ -1,9 +1,0 @@
-check,n
-READMITTED = 1,121093
-AdmEpisode >= 2 (should equal the row above),121093
-READMITTED = 1 but AdmEpisode < 2 (should be 0),0
-AdmEpisode = 1 (first of several episodes),105654
-ICU_OUTCM = 2 but DIED_HOSP not 1 (should be 0),107
-ELECT_SURG and ELECT disagree,88875
-RALOS missing,74557
-RALOS zero or negative,0

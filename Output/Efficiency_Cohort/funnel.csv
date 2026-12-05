@@ -1,9 +1,0 @@
-step,removed,remaining
-All records in extract 2416,0,2680199
-Age 16 or over,28152,2652047
-Index ICU admission (AdmEpisode 0 or 1),120138,2531909
-Not palliative care or organ donation (TREAT_LMT not 3 or 4),13084,2518825
-ANZROD available and SMR-eligible,16206,2502619
-RALOS and ICU hours available,36517,2466102
-Discharged alive from ICU to the ward (ICU_OUTCM 3),217094,2249008
-Hospital outcome known,0,2249008

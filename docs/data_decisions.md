@@ -22,3 +22,8 @@ Every choice about which sites, periods, fields or rows reach the analysis, with
 - **ICU type:** there is no hospital classification in extract 2416. `ICU_Public_Dataset.xlsx` has one, but under a different site code (`siteidn`) that cannot be linked to `DSITEID`.
 - **Model fitting:** logistic models with about 230 parameters on 2.2 M rows are fitted by a Newton–Raphson routine written in notebook 4, because the statsmodels GLM ran out of memory. It uses step-halving, a linear predictor capped at ±30, and the sandwich variance clustered by site with the statsmodels small-sample factor. Checked against statsmodels GLM on simulated data: odds ratios identical, standard errors equal to within 1e-10 (5 Dec 2026).
 - **Units with no outcome events** have no finite fixed effect, so they are dropped for that outcome and counted in `model_info.csv`.
+
+## Where results are stored (5 Dec 2026)
+
+- At the user's request, results moved out of the repository to OneDrive secure storage: `Research/ICU Efficiency Outcomes` (`RESULTS_DIR` in `settings.py`). Aggregates go to `Output/`, the audit trail to `audit/`. Both are git-ignored.
+- Commits before 5 Dec 2026 14:45 (up to `f565f40`) contain aggregate tables in `Output/` and the committed part of `audit/`. Those remain in the GitHub history unless it is rewritten.

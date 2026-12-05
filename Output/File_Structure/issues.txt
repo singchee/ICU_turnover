@@ -1,6 +1,0 @@
-File starts with a UTF-8 byte-order mark (read with encoding='utf-8-sig').
-Column names mix letter case: {'UPPER': 143, 'Mixed': 40, 'lower': 2}
-Columns with mixed value classes [1]: PatientID
-Columns holding null-like tokens (NULL, NA, ., -) [1]: PatientID
-Integer columns with leading zeros (codes: keep as text) [1]: PatientID
-Columns at least 50% empty [27]: PRIOR_ICU_AD_DTM, PRIOR_ICU_DS_DTM, READMISSION_LAG_HRS, IDDM, HEIGHT, PREG_STAT, RESPARREST, IND_ORIGIN, PANDEMIC, PREG_GESTWK, INV_HOURS, NIV_HOURS, DELIRIUM, DIABETES, PRESS_INJ ... (+12)

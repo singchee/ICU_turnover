@@ -1,4 +1,0 @@
-admission_group,n,excess_los_median,excess_los_p25,excess_los_p75,anzrod_mean_pct,post_icu_death_pct,icu_readmission_pct
-elective,572498.0,24.33,19.69,47.61,1.1,0.6,3.57
-emergency,1302031.0,49.37,25.18,95.64,9.07,4.72,5.01
-unclear,374479.0,25.22,20.09,48.78,1.64,1.0,4.02

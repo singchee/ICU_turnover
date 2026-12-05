@@ -12,11 +12,10 @@ data/
 *.sav
 *.dta
 
-# except aggregate tables in Output/, which hold no row-level values and suppress counts under 5
-!Output/**/*.csv
 
 # local settings
 .env
 
-# audit log holding every result Claude saw: reviewed locally, never committed
-audit/private/
+# results and audit trail live in OneDrive (settings.RESULTS_DIR), never in git
+Output/
+audit/

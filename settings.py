@@ -21,9 +21,18 @@ APD_FILE = DATA_DIR / "2416_APD.csv"  # ANZICS CORE Adult Patient Database extra
 DERIVED_DIR = DATA_DIR / "ICU_turnover derived"  # notebook files that hold values from the data (ranges, levels, row-level tables)
 
 # ---------------------------------------------------------------------------
-# Output folder in the repo: aggregate tables and figures only, one subfolder per notebook
+# Results folder (OneDrive, secure storage, never in git): aggregate tables and figures, one subfolder per
+# notebook, plus the audit trail. Moved out of the repo at the user's request (5 Dec 2026)
 # ---------------------------------------------------------------------------
-OUTPUT_DIR = Path(__file__).resolve().parent / "Output"
+RESULTS_DIR_OPTIONS = [
+    Path.home() / "OneDrive - nh.org.au" / "Research" / "ICU Efficiency Outcomes",  # Windows (created 5 Dec 2026)
+    Path.home() / "Library" / "CloudStorage" / "OneDrive-nh.org.au" / "Research" / "ICU Efficiency Outcomes",  # Mac (folder name not yet checked)
+]
+RESULTS_DIR = next((p for p in RESULTS_DIR_OPTIONS if p.exists()), RESULTS_DIR_OPTIONS[0])
+if not RESULTS_DIR.exists():
+    warnings.warn(f"No results folder found; tried: {[str(p) for p in RESULTS_DIR_OPTIONS]}")
+OUTPUT_DIR = RESULTS_DIR / "Output"  # aggregates only: counts under SMALL_CELL suppressed, no single-patient values, no per-site rows
+AUDIT_DIR = RESULTS_DIR / "audit"  # built from the Claude Code session transcripts
 
 # ---------------------------------------------------------------------------
 # Privacy rules for anything written to Output/
