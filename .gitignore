@@ -1,0 +1,16 @@
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# data and data-derived outputs: never commit
+reports/
+data/
+*.csv
+*.parquet
+*.xlsx
+*.sav
+*.dta
+
+# local settings (data paths)
+.env

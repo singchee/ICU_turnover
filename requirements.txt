@@ -1,0 +1,5 @@
+pandas
+pyarrow
+charset-normalizer
+ipykernel
+nbstripout
