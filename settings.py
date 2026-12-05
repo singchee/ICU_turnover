@@ -70,6 +70,14 @@ RALOS_REFERENCE = "0.8-1.25"  # stay within 25% of predicted
 EXCESS_HOURS_BANDS = [-float("inf"), -24, -6, 6, 24, float("inf")]  # observed - predicted ICU hours (secondary exposure); a day and a shift either side of predicted; fixed 5 Dec 2026
 EXCESS_HOURS_LABELS = ["<=-24h", "-24 to -6h", "-6 to 6h", "6 to 24h", ">24h"]
 EXCESS_HOURS_REFERENCE = "-6 to 6h"
+# R for the random-intercept sensitivity model in notebook 4 (lme4::glmer, as in the ANZICS SES and post-COVID mortality papers)
+RSCRIPT_OPTIONS = sorted(Path("C:/Program Files/R").glob("R-*/bin/Rscript.exe"))[-1:] + [
+    Path("/usr/local/bin/Rscript"),  # Mac, CRAN installer
+    Path("/opt/homebrew/bin/Rscript"),  # Mac, Homebrew
+]  # Windows: newest R under Program Files (R 4.6.2 installed 5 Dec 2026, with lme4 2.1.0, arrow, jsonlite)
+RSCRIPT = next((p for p in RSCRIPT_OPTIONS if p.exists()), None)
+GLMER_NAGQ = 1  # Laplace approximation, the lme4 default
+
 # 5 Efficiency dose-response (added 5 Dec 2026 at the user's request, after the primary results were seen: exploratory)
 # 0.5 to 2 in steps of 0.1 below 1, mirrored on the log scale above 1 (1/0.9 = 1.11 ... 1/0.6 = 1.67); tails split at 0.25, 1/3, 0.4 and their
 # mirrors 2.5, 3, 4, because one open "<0.5" band (13% of the cohort) and one ">=2" band (19%) left big gaps on the figure (5 Dec 2026)

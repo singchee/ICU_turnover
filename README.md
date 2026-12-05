@@ -9,7 +9,7 @@ uv sync
 .venv\Scripts\nbstripout --install   # strips notebook outputs on git add
 ```
 
-Notebooks 4 and 5 share the model code in `fixed_effects_logit.py`. `settings.py` finds the data folder (`OneDrive - nh.org.au/Research/ANZICS Data`) on Windows or Mac. Select the `.venv` interpreter as the notebook kernel. Each notebook runs top to bottom with **Restart & Run All**.
+Notebooks 4 and 5 share the model code in `fixed_effects_logit.py`. Notebook 4 also runs `glmer_random_intercept.R` (needs R with lme4, arrow and jsonlite; about 2 h on the full cohort). `settings.py` finds the data folder (`OneDrive - nh.org.au/Research/ANZICS Data`) on Windows or Mac. Select the `.venv` interpreter as the notebook kernel. Each notebook runs top to bottom with **Restart & Run All**.
 
 ## Notebooks
 
