@@ -9,7 +9,7 @@ uv sync
 .venv\Scripts\nbstripout --install   # strips notebook outputs on git add
 ```
 
-`settings.py` finds the data folder (`OneDrive - nh.org.au/Research/ANZICS Data`) on Windows or Mac. Select the `.venv` interpreter as the notebook kernel. Each notebook runs top to bottom with **Restart & Run All**.
+Notebooks 4 and 5 share the model code in `fixed_effects_logit.py`. `settings.py` finds the data folder (`OneDrive - nh.org.au/Research/ANZICS Data`) on Windows or Mac. Select the `.venv` interpreter as the notebook kernel. Each notebook runs top to bottom with **Restart & Run All**.
 
 ## Notebooks
 
@@ -19,6 +19,7 @@ uv sync
 | `2 Executive summary` | Descriptive summary framed around ICU turnover: volume, case mix, outcomes, LOS, discharge delay, after-hours discharge; data checks | `2416_APD.csv`; `Output/File_Structure/` | `Output/Executive_Summary/` |
 | `3 Efficiency cohort` | Builds the cohort for the efficiency question (funnel); checks RALOS and outcome definitions; crude outcomes by decile | `2416_APD.csv`; `Output/File_Structure/` | `efficiency_cohort.parquet` (data folder); `Output/Efficiency_Cohort/` |
 | `4 Efficiency and outcome` | Logistic models of post-ICU death and ICU readmission by RALOS band, with unit and year fixed effects and site-clustered errors; elective vs emergency subgroup | `efficiency_cohort.parquet` | `Output/Efficiency_Model/` |
+| `5 Efficiency dose-response` | Shape of the association: RALOS in fine bands across 0.5–2, and a restricted cubic spline of log2(RALOS); same adjustment as notebook 4 (exploratory) | `efficiency_cohort.parquet` | `Output/Efficiency_Dose_Response/` |
 
 ## Results
 

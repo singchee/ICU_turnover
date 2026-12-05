@@ -24,6 +24,7 @@ RALOS in the extract is the Risk Adjusted Length of Stay ratio: observed ICU sta
 - **Primary:** RALOS ratio bands: <0.5, 0.5–0.8, **0.8–1.25 (reference)**, 1.25–2, ≥2 times the predicted stay. The cut-points are symmetric on the log scale around 1.
 - **Secondary:** observed − predicted ICU hours, with predicted hours = `ICU_HRS / RALOS`. Bands: ≤−24 h, −24 to −6 h, **−6 to 6 h (reference)**, 6 to 24 h, >24 h.
 - **Sensitivity:** log2(RALOS) as a continuous term (odds ratio per doubling of the ratio).
+- **Dose-response (exploratory, added 5 Dec 2026 after the primary results were seen, at the user's request):** notebook 5. Fine bands across 0.5–2 (steps of 0.1 below 1, mirrored on the log scale above 1; reference 0.9–1.11), and a restricted cubic spline of log2(RALOS) with 5 knots at the 5th, 27.5th, 50th, 72.5th and 95th percentiles, drawn as the odds ratio against RALOS = 1. Deciles were not used: as categories they would model a curve, but their cut-points depend on the data and bunch near 1, so they are hard to read and compare across groups.
 
 Bands were fixed in `settings.py` before any model was fitted.
 
