@@ -69,3 +69,4 @@ One entry per loop: what ran, what was read (aggregates in `Output/` only), what
   - **Unchanged:** the whole cohort and the non-elective groups.
   - **Readmission:** the left tail gets slightly steeper, not flatter.
   - **Right side:** identical in every group.
+- **Figure (9 Dec 2026, user request):** `dose_response_planned_elective.png`, planned elective surgery 2017+ only. Two panels: death in hospital after ICU, and ICU readmission. Each shows the spline (95% CI), the fine bands and the fit without RALOS < 0.25 (dashed), with titles, a legend, direction arrows and a footnote on the adjustment.
