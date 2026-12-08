@@ -54,3 +54,18 @@ One entry per loop: what ran, what was read (aggregates in `Output/` only), what
     - Interaction p < 0.001 for both outcomes.
   - **Planned elective surgery 2017+:** almost the same as elective surgery (RALOS ≥ 2 OR 2.27; RALOS < 0.5 OR 1.23), so the two definitions agree.
   - **Units dropped for no events:** up to 23 units in the planned-elective death model (3,334 events).
+
+## 9 Dec 2026, loop 6: left-tail spline sensitivity (notebook 5)
+- **Asked:** does the left end of the planned-elective death curve flatten without the shortest stays?
+- **Changed:** notebook 5 section 5 refits the spline without RALOS < 0.25, with the same knots, in every group. It writes `spline_left_tail_sensitivity.csv` and `dose_response_left_tail.png`.
+- **Read:** `spline_left_tail_sensitivity.csv`, `model_info.csv`, `dose_response_left_tail.png`.
+- **Found:**
+  - **Planned elective surgery, death, partly:**
+    - At RALOS 0.25 the odds ratio falls from 1.35 (1.15–1.60) to 1.23 (0.93–1.61).
+    - At 0.33 it falls from 1.28 to 1.21 (1.01–1.46).
+    - At 0.5 it is unchanged at 1.19.
+    - So the steep left tip came mainly from the 49 deaths below 0.25. A modest raised risk (about 1.2) remains for stays well under predicted, with wide CIs.
+  - **Elective surgery overall:** the same pattern, 1.21 to 1.10 (0.92–1.32) at 0.25.
+  - **Unchanged:** the whole cohort and the non-elective groups.
+  - **Readmission:** the left tail gets slightly steeper, not flatter.
+  - **Right side:** identical in every group.

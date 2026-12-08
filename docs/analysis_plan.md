@@ -71,6 +71,7 @@ Logistic regression:
 | Unit as a random intercept | `lme4::glmer(... + (1 \| unit), nAGQ = 0, bobyqa)`, the settings of the ANZICS COVID paper script (`nAGQ = 1` until 9 Dec 2026); also gives the unit variance and median odds ratio | notebook 4, via `glmer_random_intercept.R` |
 | ICU type | GEE with hospital classification in place of the unit; runs only if `site_classification.csv` is supplied (not yet available) | notebook 4, section 6 |
 | Dose-response (exploratory) | Fine bands and restricted cubic spline | notebook 5 |
+| Spline without the shortest stays (post hoc, 9 Dec 2026) | Spline refitted without RALOS < 0.25 (the bottom fine band, below the first knot at 0.34), same knots, every group | notebook 5, section 5 |
 
 ## Known limits
 

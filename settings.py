@@ -88,6 +88,7 @@ RALOS_FINE_LABELS = ["<0.25", "0.25-0.33", "0.33-0.4", "0.4-0.5", "0.5-0.6", "0.
 RALOS_FINE_REFERENCE = "0.9-1.11"  # stay within about 10% of predicted
 SPLINE_KNOT_PERCENTILES = [5, 27.5, 50, 72.5, 95]  # restricted cubic spline of log2(RALOS), 5 knots at Harrell's default percentiles (Regression Modeling Strategies, 2nd ed., s2.4.6)
 SPLINE_RANGE_PERCENTILES = [1, 99]  # the curve is drawn only between these RALOS percentiles, where data are dense
+SPLINE_SENSITIVITY_MIN_RALOS = 0.25  # sensitivity: spline refitted without RALOS < 0.25 (the bottom fine band), same knots; added 9 Dec 2026 at the user's request after seeing the left end of the planned-elective death curve (post hoc)
 SUBGROUP_FROM_YEAR = 2017  # planned elective surgery vs emergency needs PLAN_ICU, recorded from 2016; 'unclear' under 2% from 2017 (notebook 3, 5 Dec 2026); the elective-surgery subgroup (ELECT_SURG alone) uses every year. Both are defined in fixed_effects_logit.subgroups()
 SITE_CLASSIFICATION_FILE =DATA_DIR / "site_classification.csv"  # optional DSITEID -> HospitalClassification; not in extract 2416 (checked 5 Dec 2026)
 
