@@ -20,10 +20,9 @@ out_dir <- args[2]
 s <- fromJSON(args[3])  # fromJSON reads a file path as well as a string
 
 # cohort and exposure, cut exactly as in notebook 4 (left-closed bands)
-d <- as.data.frame(read_parquet(cohort_file, col_select = c("DSITEID", "IcuAdmitYYYY", "CARETYPE", "RALOS", "anzrod_logit",
+d <- as.data.frame(read_parquet(cohort_file, col_select = c("DSITEID", "IcuAdmitYYYY", "RALOS", "anzrod_logit",
                                                             "post_icu_death", "icu_readmission")))
 d$ralos_band <- relevel(cut(d$RALOS, c(s$ralos_cuts, Inf), labels = s$ralos_labels, right = FALSE), ref = s$ralos_reference)
-d$caretype <- factor(ifelse(is.na(d$CARETYPE), "missing", as.character(as.integer(d$CARETYPE))))
 d$year <- factor(d$IcuAdmitYYYY)
 d$unit <- factor(d$DSITEID)
 cat("Rows:", nrow(d), "| units:", nlevels(d$unit), "\n")
@@ -36,7 +35,7 @@ odds_ratios <- list()
 info <- list()
 for (outcome in c("post_icu_death", "icu_readmission")) {
   started <- Sys.time()
-  model <- glmer(as.formula(paste(outcome, "~ ralos_band + anzrod_logit + caretype + year + (1 | unit)")),
+  model <- glmer(as.formula(paste(outcome, "~ ralos_band + anzrod_logit + year + (1 | unit)")),
                  data = d, family = binomial, nAGQ = s$nagq,
                  control = glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e5)))
   minutes <- round(as.numeric(difftime(Sys.time(), started, units = "mins")), 1)

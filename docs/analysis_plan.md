@@ -38,7 +38,7 @@ The primary, secondary and sensitivity bands were fixed in `settings.py` before 
 - **Illness severity:** logit of ANZROD risk of death.
 - **ICU type:** not in extract 2416. With ICU unit as a fixed effect, type is absorbed. If a `DSITEID` to hospital classification file is supplied, a second model replaces the unit fixed effect with ICU type, using a GEE clustered by site.
 - **ICU unit:** `DSITEID` as a fixed effect.
-- **Also:** `CARETYPE` (ICU or HDU admission) and year of admission as fixed effects.
+- **Also:** year of admission as a fixed effect. `CARETYPE` (ICU or HDU admission) was in the first models and removed on 6 Dec 2026 at the user's decision, because ANZROD largely captures it (ventilation and severity); results to 5 Dec 2026 include it.
 
 ## Subgroup (prespecified, added by the user 5 Dec 2026)
 
@@ -48,7 +48,7 @@ Elective vs emergency admission, using the team's usual definition. Elective is 
 
 Logistic regression:
 
-`outcome ~ exposure + anzrod_logit + caretype + year + unit`, with year and unit as fixed effects and standard errors clustered by unit (R equivalent: `glm(..., family = binomial)` with `sandwich::vcovCL(cluster = ~unit)`).
+`outcome ~ exposure + anzrod_logit + year + unit`, with year and unit as fixed effects and standard errors clustered by unit (R equivalent: `glm(..., family = binomial)` with `sandwich::vcovCL(cluster = ~unit)`).
 
 - **Model 1:** RALOS band (primary). **Model 2:** observed − predicted hours band. **Model 3:** log2(RALOS).
 - Fitted by Newton–Raphson in `fixed_effects_logit.py` (statsmodels ran out of memory); checked against statsmodels on simulated data.

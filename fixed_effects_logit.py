@@ -75,7 +75,7 @@ def newton_logit(X: np.ndarray, y: np.ndarray, groups: np.ndarray, max_iter: int
 
 
 def fit_logit(d: pd.DataFrame, outcome: str, exposure, reference=None, interaction_with=None) -> tuple:
-    # fixed-effects logistic model (exposure + anzrod_logit + care type + year + unit); returns the odds ratio table,
+    # fixed-effects logistic model (exposure + anzrod_logit + year + unit); returns the odds ratio table,
     # model facts, the fit and the interaction column names. exposure is one column (banded if reference is given)
     # or a list of continuous columns, e.g. spline terms
     events = d.groupby("site_code")[outcome].agg(["sum", "size"])
@@ -93,8 +93,7 @@ def fit_logit(d: pd.DataFrame, outcome: str, exposure, reference=None, interacti
         inter = expo.mul(z, axis=0).add_prefix(f"{interaction_with}*")
         inter_columns = list(inter.columns)
         parts += [z.to_frame(interaction_with), inter]
-    parts += [pd.get_dummies(d["caretype"], prefix="caretype", drop_first=True, dtype=float),
-              pd.get_dummies(d["IcuAdmitYYYY"].astype(int), prefix="year", drop_first=True, dtype=float),
+    parts += [pd.get_dummies(d["IcuAdmitYYYY"].astype(int), prefix="year", drop_first=True, dtype=float),
               pd.get_dummies(d["site_code"], prefix="unit", drop_first=True, dtype=float)]
     design = pd.concat(parts, axis=1)
     names = list(design.columns)
