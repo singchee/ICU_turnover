@@ -25,7 +25,8 @@ DERIVED_DIR = DATA_DIR / "ICU_turnover derived"  # notebook files that hold valu
 # notebook, plus the audit trail. Moved out of the repo at the user's request (5 Dec 2026)
 # ---------------------------------------------------------------------------
 RESULTS_DIR_OPTIONS = [
-    Path.home() / "OneDrive - nh.org.au" / "Research" / "ICU Efficiency Outcomes",  # Windows (created 5 Dec 2026)
+    Path.home() / "OneDrive - nh.org.au" / "Research" / "ICU Efficiency Outcomes Outputs",  # Windows (folder renamed from "ICU Efficiency Outcomes"; found 9 Dec 2026)
+    Path.home() / "OneDrive - nh.org.au" / "Research" / "ICU Efficiency Outcomes",  # Windows, name before the rename (created 5 Dec 2026)
     Path.home() / "Library" / "CloudStorage" / "OneDrive-nh.org.au" / "Research" / "ICU Efficiency Outcomes",  # Mac (folder name not yet checked)
 ]
 RESULTS_DIR = next((p for p in RESULTS_DIR_OPTIONS if p.exists()), RESULTS_DIR_OPTIONS[0])
@@ -76,7 +77,7 @@ RSCRIPT_OPTIONS = sorted(Path("C:/Program Files/R").glob("R-*/bin/Rscript.exe"))
     Path("/opt/homebrew/bin/Rscript"),  # Mac, Homebrew
 ]  # Windows: newest R under Program Files (R 4.6.2 installed 5 Dec 2026, with lme4 2.1.0, arrow, jsonlite)
 RSCRIPT = next((p for p in RSCRIPT_OPTIONS if p.exists()), None)
-GLMER_NAGQ = 1  # Laplace approximation, the lme4 default
+GLMER_NAGQ = 0  # as in the ANZICS COVID paper script (github.com/singchee/ANZICS_COVID, "2 Mixed effect regression & Plots"): fixed effects estimated in the PIRLS step, much faster on 2.2 M rows; was 1 (Laplace) until 9 Dec 2026
 
 # 5 Efficiency dose-response (added 5 Dec 2026 at the user's request, after the primary results were seen: exploratory)
 # 0.5 to 2 in steps of 0.1 below 1, mirrored on the log scale above 1 (1/0.9 = 1.11 ... 1/0.6 = 1.67); tails split at 0.25, 1/3, 0.4 and their
@@ -87,7 +88,7 @@ RALOS_FINE_LABELS = ["<0.25", "0.25-0.33", "0.33-0.4", "0.4-0.5", "0.5-0.6", "0.
 RALOS_FINE_REFERENCE = "0.9-1.11"  # stay within about 10% of predicted
 SPLINE_KNOT_PERCENTILES = [5, 27.5, 50, 72.5, 95]  # restricted cubic spline of log2(RALOS), 5 knots at Harrell's default percentiles (Regression Modeling Strategies, 2nd ed., s2.4.6)
 SPLINE_RANGE_PERCENTILES = [1, 99]  # the curve is drawn only between these RALOS percentiles, where data are dense
-SUBGROUP_FROM_YEAR = 2017  # elective vs emergency needs PLAN_ICU, recorded from 2016; 'unclear' under 2% from 2017 (notebook 3, 5 Dec 2026)
+SUBGROUP_FROM_YEAR = 2017  # planned elective surgery vs emergency needs PLAN_ICU, recorded from 2016; 'unclear' under 2% from 2017 (notebook 3, 5 Dec 2026); the elective-surgery subgroup (ELECT_SURG alone) uses every year. Both are defined in fixed_effects_logit.subgroups()
 SITE_CLASSIFICATION_FILE =DATA_DIR / "site_classification.csv"  # optional DSITEID -> HospitalClassification; not in extract 2416 (checked 5 Dec 2026)
 
 # identifiers that the executive summary never reads: PatientID, and DSLK581 (statistical linkage key built from name and date of birth)

@@ -7,13 +7,30 @@ import pandas as pd
 from scipy import sparse
 from scipy.stats import chi2, norm
 
-from settings import SMALL_CELL
+from settings import SMALL_CELL, SUBGROUP_FROM_YEAR
 
 
 def suppress(n):
     """Count as written to Output/: '<5' for 1 to SMALL_CELL - 1."""
     n = int(n)
     return f"<{SMALL_CELL}" if 0 < n < SMALL_CELL else n
+
+
+def subgroups(cohort: pd.DataFrame) -> dict:
+    # the subgroup comparisons shared by notebooks 4 and 5: {definition: {group label: row mask}}, two groups each,
+    # the elective-surgery group first; rows that fit neither group are left out of that comparison
+    surgery = cohort["elective_surgery"]
+    recent = cohort["IcuAdmitYYYY"] >= SUBGROUP_FROM_YEAR
+    plain = lambda mask: mask.fillna(False).astype(bool)  # the cohort columns are nullable: a blank is in neither group
+    return {
+        # ELECT_SURG alone, every year: needs no PLAN_ICU (added 9 Dec 2026 at the user's request)
+        "elective surgery": {"elective surgery": plain(surgery == 1), "not elective surgery": plain(surgery == 0)},
+        # planned ICU admission after elective surgery (ELECT_SURG 1 and PLAN_ICU 1) vs any other admission,
+        # from 2017 because PLAN_ICU is recorded from 2016 (prespecified 5 Dec 2026)
+        f"planned elective surgery {SUBGROUP_FROM_YEAR}+": {
+            f"planned elective surgery {SUBGROUP_FROM_YEAR}+": plain(recent & (cohort["admission_group"] == "elective")),
+            f"emergency {SUBGROUP_FROM_YEAR}+": plain(recent & (cohort["admission_group"] == "emergency"))},
+    }
 
 
 def newton_logit(X: np.ndarray, y: np.ndarray, groups: np.ndarray, max_iter: int = 50, tol: float = 1e-8, chunk: int = 250_000) -> dict:

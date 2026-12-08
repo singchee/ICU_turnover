@@ -18,12 +18,12 @@ Notebooks 4 and 5 share the model code in `fixed_effects_logit.py`. Notebook 4 a
 | `1 File structure check` | Streams the 2 GB extract; checks encoding, line endings, header and malformed rows; profiles each column's type and missingness | `2416_APD.csv` | `apd_column_profile.csv`, `apd_file_report.json` (data folder); `Output/File_Structure/` |
 | `2 Executive summary` | Descriptive summary framed around ICU turnover: volume, case mix, outcomes, LOS, discharge delay, after-hours discharge; data checks | `2416_APD.csv`; `Output/File_Structure/` | `Output/Executive_Summary/` |
 | `3 Efficiency cohort` | Builds the cohort for the efficiency question (funnel); checks RALOS and outcome definitions; crude outcomes by decile | `2416_APD.csv`; `Output/File_Structure/` | `efficiency_cohort.parquet` (data folder); `Output/Efficiency_Cohort/` |
-| `4 Efficiency and outcome` | Logistic models of post-ICU death and ICU readmission by RALOS band, with unit and year fixed effects and site-clustered errors; elective vs emergency subgroup | `efficiency_cohort.parquet` | `Output/Efficiency_Model/` |
+| `4 Efficiency and outcome` | Logistic models of post-ICU death and ICU readmission by RALOS band, with unit and year fixed effects and site-clustered errors; random-intercept sensitivity; subgroups: elective surgery vs not (every year), planned elective surgery vs emergency (2017+) | `efficiency_cohort.parquet` | `Output/Efficiency_Model/` |
 | `5 Efficiency dose-response` | Shape of the association: RALOS in fine bands across 0.5–2, and a restricted cubic spline of log2(RALOS); same adjustment as notebook 4 (exploratory) | `efficiency_cohort.parquet` | `Output/Efficiency_Dose_Response/` |
 
 ## Results
 
-Results are not kept in this repository. All aggregate tables, figures and the audit trail are written to the OneDrive folder `Research/ICU Efficiency Outcomes` (`RESULTS_DIR` in `settings.py`):
+Results are not kept in this repository. All aggregate tables, figures and the audit trail are written to the OneDrive folder `Research/ICU Efficiency Outcomes Outputs` (`RESULTS_DIR` in `settings.py`):
 
 - `Output/<notebook>/`: aggregate tables and figures, one subfolder per notebook
 - `audit/`: the audit trail built from the Claude Code session transcripts (`FINDINGS.md` gives the verdict)

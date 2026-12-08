@@ -34,3 +34,23 @@ One entry per loop: what ran, what was read (aggregates in `Output/` only), what
 - **Read:** `Output/Efficiency_Model/`.
 - **Found:** a U-shaped association. RALOS < 0.5: post-ICU death OR 1.26 (1.20–1.31), readmission OR 1.22 (1.18–1.26). RALOS ≥ 2: OR 1.42 and 1.40. Stronger after elective surgery (interaction p < 0.001 for both outcomes). Some units were dropped for having no events: 7 for post-ICU death and 5 for readmission overall, and 23 in the elective post-ICU death model.
 - **Audit:** `audit/` rebuilt from the session transcripts.
+
+## 9 Dec 2026, loop 5: elective-surgery subgroups; glmer settings (notebooks 4 and 5)
+- **Changed:**
+  - Added a second subgroup comparison at the user's request: elective surgery (`ELECT_SURG = 1`) vs not (`ELECT_SURG = 0`), every year. It sits beside planned elective surgery (`ELECT_SURG = 1` and `PLAN_ICU = 1`) vs emergency, 2017+.
+  - Both comparisons are defined once, in `subgroups()` in `fixed_effects_logit.py`. New `table_subgroup_odds_ratios.csv`, and a 2 × 2 forest plot.
+  - glmer changed from `nAGQ = 1` to `nAGQ = 0`, the setting in the ANZICS COVID paper script.
+  - `RESULTS_DIR` updated for the renamed folder `ICU Efficiency Outcomes Outputs`.
+  - nbstripout reinstalled: its filter still pointed to the old repository path.
+  - First run failed: the cohort file's nullable columns give NA, not False, for a blank `ELECT_SURG`. Fixed in `subgroups()`, and the simulated-data test now uses nullable types.
+  - These are also the first full runs since `CARETYPE` was removed (6 Dec).
+- **Read:** `Output/Efficiency_Model/` (`table_subgroup_odds_ratios.csv`, `interaction_tests.csv`, `model_info.csv`, `table_adjusted_odds_ratios.csv`, `glmer_model_info.csv`, `fixed_vs_random_intercept.csv`, `odds_ratios.png`); `Output/Efficiency_Dose_Response/` (`spline_tests.csv`, `dose_response.png`). `spline_curve.csv` was flagged by the guard only for its row count (82 grid points × 10 curves, model output) and was not opened.
+- **Found:**
+  - **Whole cohort, without care type:** RALOS < 0.5 OR 1.26 (1.21–1.32) for post-ICU death and 1.22 for readmission; RALOS ≥ 2 OR 1.41 and 1.40. These are almost unchanged from the 5 Dec results, which adjusted for care type.
+  - **glmer with `nAGQ = 0`:** 2–3 min per outcome, against 50–60 min with `nAGQ = 1`. Odds ratios are identical to the fixed-effect model to 2 decimals. The median odds ratio between units is 1.36 for death and 1.51 for readmission.
+  - **Elective surgery (n ≈ 980,000):**
+    - Long stays carry much more risk than in other admissions: RALOS ≥ 2 OR 2.23 (2.04–2.43) for death, against 1.30 (1.25–1.35) without elective surgery. RALOS 1.25–2: 1.25 against 1.05.
+    - Short stays carry similar risk in both groups: RALOS < 0.5 OR 1.16 (1.04–1.29) against 1.22 (1.17–1.27).
+    - Interaction p < 0.001 for both outcomes.
+  - **Planned elective surgery 2017+:** almost the same as elective surgery (RALOS ≥ 2 OR 2.27; RALOS < 0.5 OR 1.23), so the two definitions agree.
+  - **Units dropped for no events:** up to 23 units in the planned-elective death model (3,334 events).

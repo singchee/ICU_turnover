@@ -1,6 +1,6 @@
 # Analysis plan: ICU efficiency and patient outcome
 
-Agreed 5 Dec 2026; updated 6 Dec 2026. Each item says which notebook carries it out. Results are in OneDrive `Research/ICU Efficiency Outcomes/Output`, not in this repository.
+Agreed 5 Dec 2026; updated 9 Dec 2026. Each item says which notebook carries it out. Results are in OneDrive `Research/ICU Efficiency Outcomes Outputs/Output`, not in this repository.
 
 ## Question
 
@@ -40,9 +40,16 @@ The primary, secondary and sensitivity bands were fixed in `settings.py` before 
 - **ICU unit:** `DSITEID` as a fixed effect.
 - **Also:** year of admission as a fixed effect. `CARETYPE` (ICU or HDU admission) was in the first models and removed on 6 Dec 2026 at the user's decision, because ANZROD largely captures it (ventilation and severity); results to 5 Dec 2026 include it.
 
-## Subgroup (prespecified, added by the user 5 Dec 2026)
+## Subgroups
 
-Elective vs emergency admission, using the team's usual definition. Elective is a planned ICU admission after elective surgery (`ELECT_SURG = 1` and `PLAN_ICU = 1`, dictionary v7 p.51–52). Emergency is any other admission (`ELECT_SURG = 0` or `PLAN_ICU = 0`). Because `PLAN_ICU` is recorded from 2016, the subgroup analysis uses admissions from 2017 on (user decision, 5 Dec 2026). The primary model is fitted in each subgroup (notebook 4), and a joint Wald test of the band × elective interaction terms, on the combined 2017+ rows, tests whether the association differs. Notebook 5 also draws the fine bands and spline in each subgroup.
+Two comparisons, both defined in `subgroups()` in `fixed_effects_logit.py` so that notebooks 4 and 5 use the same rows:
+
+1. **Elective surgery vs not elective surgery** (added by the user 9 Dec 2026). Elective surgery is `ELECT_SURG = 1`, the comparison group `ELECT_SURG = 0`, whatever `PLAN_ICU` says. Because it does not need `PLAN_ICU`, it uses every year (2010–2025). Admissions with `ELECT_SURG` blank are left out.
+2. **Planned elective surgery vs emergency, 2017 onward** (prespecified, added by the user 5 Dec 2026). This is the team's usual definition. Planned elective surgery is a planned ICU admission after elective surgery (`ELECT_SURG = 1` and `PLAN_ICU = 1`, dictionary v7 p.51–52). Emergency is any other admission (`ELECT_SURG = 0` or `PLAN_ICU = 0`). Because `PLAN_ICU` is recorded from 2016, this comparison uses admissions from 2017 on (user decision, 5 Dec 2026).
+
+An admission after elective surgery with an unplanned ICU admission (`ELECT_SURG = 1`, `PLAN_ICU = 0`) is in the elective-surgery group of comparison 1 but the emergency group of comparison 2.
+
+For each comparison, the primary model (RALOS bands) is fitted in each group (notebook 4). A joint Wald test of the band × group interaction terms, on the two groups combined, tests whether the association differs. Results: `table_subgroup_odds_ratios.csv` and `interaction_tests.csv`. Notebook 5 also draws the fine bands and spline in every group.
 
 ## Model (notebook 4)
 
@@ -61,7 +68,7 @@ Logistic regression:
 |---|---|---|
 | Continuous exposure | log2(RALOS), odds ratio per doubling | notebook 4, Model 3 |
 | Exposure in hours | Observed − predicted ICU hours bands | notebook 4, Model 2 |
-| Unit as a random intercept | `lme4::glmer(... + (1 \| unit), nAGQ = 1)`, as in the ANZICS SES and post-COVID mortality papers; also gives the unit variance and median odds ratio | notebook 4, via `glmer_random_intercept.R` |
+| Unit as a random intercept | `lme4::glmer(... + (1 \| unit), nAGQ = 0, bobyqa)`, the settings of the ANZICS COVID paper script (`nAGQ = 1` until 9 Dec 2026); also gives the unit variance and median odds ratio | notebook 4, via `glmer_random_intercept.R` |
 | ICU type | GEE with hospital classification in place of the unit; runs only if `site_classification.csv` is supplied (not yet available) | notebook 4, section 6 |
 | Dose-response (exploratory) | Fine bands and restricted cubic spline | notebook 5 |
 
